@@ -1,5 +1,5 @@
 import logging
-# from logging.config import fileConfig
+from logging.config import fileConfig
 
 from flask import current_app
 
@@ -11,10 +11,7 @@ config = context.config
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
-# 注释掉 fileConfig 以避免覆盖 Flask 应用的日志配置
-# fileConfig(config.config_file_name)
-
-# 使用 Flask 应用已配置的 logger
+fileConfig(config.config_file_name)
 logger = logging.getLogger('alembic.env')
 
 

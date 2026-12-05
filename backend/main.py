@@ -8,6 +8,9 @@ app = create_app()
 
 def auto_migrate():
     """自动检测并应用数据库迁移"""
+    # 导入模型以确保 SQLAlchemy/Migrate 能检测到表结构
+    from app.models import UserVisit
+    
     app.logger.info("=== Auto Migration Check ===")
     with app.app_context():
         try:
@@ -16,6 +19,11 @@ def auto_migrate():
             migrate_upgrade()
             app.logger.info("Database migrations applied successfully!")
             
+        except SystemExit:
+            app.logger.warning("Migration scripts not ready, creating tables directly...")
+            from app import db
+            db.create_all()
+            app.logger.info("Tables created directly via db.create_all()")
         except Exception as e:
             app.logger.error(f"Migration error: {e}")
             app.logger.error("Please check the migration configuration.")

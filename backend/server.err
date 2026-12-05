@@ -1,0 +1,6 @@
+[2026-07-04 19:49:57,663] INFO in __init__: 开发环境模式：仅提供API服务
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-07-04 19:50:04,084] INFO in __init__: 开发环境模式：仅提供API服务
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
